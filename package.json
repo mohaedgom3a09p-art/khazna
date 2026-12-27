@@ -1,0 +1,11 @@
+{
+  "name": "khazna",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Encrypt files in the browser with a password only you know",
+  "scripts": {
+    "test": "node --test tests/crypto.test.mjs tests/strength.test.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b08">
+<meta name="description" content="تشفير ملفاتك على جهازك، من غير ما ترفعها لأي مكان">
+<title>خزنة — شفّر ملفاتك</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="identity">
+      <img class="logo" src="./icon.svg" alt="">
+      <div>
+        <h1>خزنة</h1>
+        <p>ملفاتك متشفرة، والمفتاح معاك انت بس</p>
+      </div>
+    </div>
+    <div class="status" id="status">جاهز</div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabEncrypt" role="tab">تشفير</button>
+    <button class="tab" id="tabDecrypt" role="tab">فك التشفير</button>
+  </div>
+
+  <section class="drop" id="drop">
+    <input type="file" id="file" hidden>
+    <button class="pick" id="pick">اختار ملف</button>
+    <p id="dropHint">أي نوع ملف. الملف بيتشفر جوه المتصفح، ومش بيطلع من جهازك.</p>
+    <div class="picked" id="picked" hidden></div>
+  </section>
+
+  <section class="panel">
+    <label class="field">
+      <span id="passwordLabel">كلمة السر</span>
+      <input id="password" type="password" autocomplete="new-password" placeholder="اكتب كلمة سر قوية">
+    </label>
+    <button class="reveal" id="reveal" type="button">إظهار</button>
+
+    <div class="meter" id="meter" hidden>
+      <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+      <div class="meter-line">
+        <span id="meterLabel">ضعيفة</span>
+        <span id="meterBits"></span>
+      </div>
+      <ul class="advice" id="advice"></ul>
+    </div>
+
+    <button class="primary" id="run" disabled>شفّر الملف</button>
+    <div class="progress" id="progress" hidden><div class="fill" id="fill"></div></div>
+    <p class="error" id="error"></p>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <h2 id="resultTitle"></h2>
+    <p id="resultMeta"></p>
+    <a class="download" id="download" download>نزّل الملف</a>
+  </section>
+
+  <section class="notes">
+    <h2>إيه اللي بيحصل بالظبط</h2>
+    <ul>
+      <li>AES-256-GCM لكل جزء من الملف، عشان أي تعديل فيه يبان على طول.</li>
+      <li>مفتاحك بيتولد من كلمة السر بـ PBKDF2-SHA256 و600,000 دورة، وملح عشوائي لكل ملف.</li>
+      <li>الملف بيتقسم لأجزاء، وكل جزء ليه IV خاص به ومرتبط بترتيبه، فمفيش حد يقدر يبدل الأجزاء.</li>
+      <li>مفيش رفع، مفيش سيرفر، مفيش حساب. لو نسيت كلمة السر مفيش استرجاع، ودي الفكرة.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

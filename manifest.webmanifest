@@ -1,0 +1,20 @@
+{
+  "name": "خزنة — شفّر ملفاتك",
+  "short_name": "خزنة",
+  "description": "تشفير ملفاتك على جهازك بمفتاح من كلمة سر انت بس تعرفها",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0b08",
+  "theme_color": "#0d0b08",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
